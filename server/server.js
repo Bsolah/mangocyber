@@ -105,7 +105,10 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "GET" && pathname === "/health") {
-      sendJson(res, 200, { ok: true });
+      sendJson(res, 200, {
+        ok: true,
+        enquiryFields: ["name", "email", "message"],
+      });
       return;
     }
 
