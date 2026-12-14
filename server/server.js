@@ -5,16 +5,22 @@ const crypto = require("crypto");
 
 const root = path.resolve(__dirname, "..");
 const publicDir = path.join(root, "public");
-const dataDir = path.join(root, "data");
-const enquiryFile = path.join(dataDir, "enquiries.jsonl");
 
 loadEnv(path.join(root, ".env"));
 
-const HOST = process.env.HOST || "127.0.0.1";
+const HOST = process.env.HOST || "0.0.0.0";
 const PORT = Number(process.env.PORT || 4173);
 const TRUST_PROXY = process.env.TRUST_PROXY === "1";
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
 const WEBHOOK_URL = process.env.WEBHOOK_URL || "";
+const CANONICAL_HOST = (process.env.CANONICAL_HOST || "www.mangocyber.co.uk")
+  .replace(/^https?:\/\//, "")
+  .replace(/\/$/, "")
+  .toLowerCase();
+const dataDir = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.join(root, "data");
+const enquiryFile = path.join(dataDir, "enquiries.jsonl");
 const BODY_LIMIT = 16 * 1024;
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_POSTS = 5;
@@ -55,6 +61,14 @@ const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
     let pathname = decodeURIComponent(url.pathname);
+
+    if (shouldRedirectToCanonical(req)) {
+      const target = new URL(req.url || "/", `https://${CANONICAL_HOST}`);
+      res.writeHead(301, { Location: target.toString() });
+      res.end();
+      return;
+    }
+
     if (pathname.length > 1 && pathname.endsWith("/")) {
       res.writeHead(301, { Location: pathname.slice(0, -1) });
       res.end();
@@ -481,6 +495,20 @@ function escapeHtml(value) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function shouldRedirectToCanonical(req) {
+  if (process.env.CANONICAL_REDIRECT === "0") return false;
+  const hostHeader = String(req.headers.host || "")
+    .split(":")[0]
+    .toLowerCase();
+  if (!hostHeader || hostHeader === "localhost" || hostHeader === "127.0.0.1") {
+    return false;
+  }
+  if (hostHeader.endsWith(".railway.app") || hostHeader.endsWith(".up.railway.app")) {
+    return false;
+  }
+  return hostHeader !== CANONICAL_HOST;
 }
 
 function loadEnv(file) {

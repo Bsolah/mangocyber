@@ -4,7 +4,7 @@ One-page site for a £199 Cyber Essentials readiness review, aimed at UK organis
 
 The public site is static HTML and CSS, with a small script for the menu and the enquiry form. A Node server delivers the pages and stores enquiries. Nothing here is an official Cyber Essentials assessment, and the site does not claim to be part of the NHS, the NCSC, or IASME.
 
-- Site: [mangocyber.co.uk](https://mangocyber.co.uk)
+- Site: [www.mangocyber.co.uk](https://www.mangocyber.co.uk)
 - Email: hello@mangocyber.co.uk
 - Founder: Bisola Adeniyi
 
@@ -59,7 +59,7 @@ A UK company website should show the registered name, company number, and regist
 | `[Stripe privacy link]` | Privacy notice | Stripe’s privacy notice URL |
 | `[Calendly privacy link]` | Privacy notice | Calendly’s privacy notice URL |
 | `[Enquiry retention period]` | Privacy notice | How long you keep enquiries, for example “12 months after the last reply” |
-| `[Hosting provider]` | Privacy notice | The company that hosts the site |
+| `Railway` | Privacy notice | The company that hosts the site |
 | `[Say which country the enquiry records are stored in.]` | Privacy notice | The country where those records are kept |
 | `[Known accessibility issues]` | Accessibility page | Any barrier you know about, or “None known” after a check |
 
@@ -116,3 +116,34 @@ curl -s -H "Authorization: Bearer YOUR_TOKEN" http://127.0.0.1:4173/api/enquirie
 - `/privacy` — privacy notice
 - `/accessibility` — accessibility statement
 - `/thanks` — shown after a form post without JavaScript
+
+## Deploy on Railway
+
+Public URL: [https://www.mangocyber.co.uk](https://www.mangocyber.co.uk)
+
+The Node server listens on `PORT` (Railway sets this) and `0.0.0.0` by default. Set these service variables in Railway:
+
+| Variable | Value |
+| --- | --- |
+| `TRUST_PROXY` | `1` |
+| `CANONICAL_HOST` | `www.mangocyber.co.uk` |
+| `DATA_DIR` | `/data` |
+| `ADMIN_TOKEN` | a long random secret |
+| `WEBHOOK_URL` | optional HTTPS webhook for enquiries |
+
+Mount a Railway volume at `/data` so enquiry JSONL survives redeploys.
+
+Custom domain: add `www.mangocyber.co.uk` (and preferably the apex `mangocyber.co.uk`) in Railway Networking, then create the CNAME and TXT records Railway shows at your DNS host. The server redirects non-www hosts to `https://www.mangocyber.co.uk` once DNS points here.
+
+```bash
+railway up -y --detach
+railway domain www.mangocyber.co.uk --json
+railway domain mangocyber.co.uk --json
+railway domain status www.mangocyber.co.uk --json
+```
+
+Local CLI (already used for this account): `~/.local/node_modules/.bin/railway`
+
+## GitHub
+
+Remote: `https://github.com/Bsolah/mangocyber` (create and push once GitHub CLI is authorised).

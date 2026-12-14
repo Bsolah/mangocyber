@@ -2,3 +2,5 @@
 .env
 node_modules/
 data/enquiries.jsonl
+
+.admin_token.local

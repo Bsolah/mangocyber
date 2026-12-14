@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /health
 
-Sitemap: https://mangocyber.co.uk/sitemap.xml
+Sitemap: https://www.mangocyber.co.uk/sitemap.xml
