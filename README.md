@@ -28,7 +28,7 @@ Payment and booking links:
 - Pay £199: https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800
 - Free 15-minute call: https://calendly.com/bisola-mangocyber/30min
 
-Legal entity on the site: Mango Digital Solutions Ltd, trading as Mango Cyber Solutions, company number 16597065, registered office Unit 6, Anglo Industrial Park, Fishponds Road, Wokingham, RG41 2AN, England (Companies House).
+Legal entity on the site: Mango Digital Solutions Ltd, trading as Mango Cyber Solutions, company number 16597065, ICO registration ZC304307, registered office Unit 6, Anglo Industrial Park, Fishponds Road, Wokingham, RG41 2AN, England (Companies House).
 
 Written into the pages:
 
