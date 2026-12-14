@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/assets/logo-mark.jpg?v=15">
   <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=16">
+  <link rel="stylesheet" href="/css/styles.css?v=17">
   <noscript><link rel="stylesheet" href="/css/noscript.css"></noscript>
   <!--
     Stripe: https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800
@@ -176,7 +176,12 @@
             </div>
           </li>
         </ol>
-        <p class="section-aside">Need help fixing the gaps afterwards? Ask about hands-on remediation and ongoing support.</p>
+        <aside class="next-offer" aria-label="Remediation and ongoing support">
+          <p class="next-offer-label">After the report</p>
+          <h3 class="next-offer-title">Need help fixing the gaps?</h3>
+          <p class="next-offer-copy">Hands-on remediation and ongoing support are available separately — policies, hardening, and help staying on top of the controls once the review is done.</p>
+          <a class="button button-line" href="#enquiry-form">Ask about remediation</a>
+        </aside>
       </div>
     </section>
 
@@ -292,7 +297,7 @@
           </div>
           <div class="form-panel">
             <h3 id="form-title">Ask a question</h3>
-            <form id="enquiry-form" action="/api/enquiry" method="post" aria-labelledby="form-title">
+            <form id="enquiry-form" action="/api/enquiry" method="post" aria-labelledby="form-title" tabindex="-1">
               <div class="fields">
                 <label for="name">Your name
                   <input id="name" name="name" type="text" required maxlength="100" autocomplete="name">
