@@ -30,32 +30,14 @@ Payment and booking links are live:
 - Pay £199: https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800
 - Free call / booking: https://calendly.com/bisola-mangocyber/30min
 
-A UK company website should show the registered name, company number, and registered office. If you are a sole trader, replace `[Company number]` with a short note that you are a sole trader, and use your own name as the legal controller in the privacy notice.
+The footer and privacy notice name Mango Digital Solutions Ltd, company number 16597065, registered office Unit 6, Anglo Industrial Estate, Wokingham, RG41 2AN, UK.
 
 ### Placeholders
 
 | Token | Where | Replace with |
 | --- | --- | --- |
-| `[VAT confirmation]` | Price, home page | “including VAT”, “plus VAT”, or “VAT is not charged” if you are not VAT registered |
 | `[Questionnaire delivery]` | How it works | How you ask the questions, for example a short email |
 | `[Turnaround time]` | How it works | The time you will actually promise, for example five working days |
-| `[Biography note]` | About | A sentence or two of relevant experience you want clients to know |
-| `[Testimonial 1 quote]` | Clients | A real client’s words, used with their permission |
-| `[Testimonial 1 name]` | Clients | That client’s name |
-| `[Testimonial 1 role]` | Clients | Their role |
-| `[Testimonial 1 organisation]` | Clients | Their organisation |
-| `[Testimonial 2 quote]` | Clients | Same, second client |
-| `[Testimonial 2 name]` | Clients | |
-| `[Testimonial 2 role]` | Clients | |
-| `[Testimonial 2 organisation]` | Clients | |
-| `[Testimonial 3 quote]` | Clients | Same, third client |
-| `[Testimonial 3 name]` | Clients | |
-| `[Testimonial 3 role]` | Clients | |
-| `[Testimonial 3 organisation]` | Clients | |
-| `[Registered office address]` | Footer and privacy notice | The address you are required to publish |
-| `[Company number]` | Footer | Companies House number, or a sole-trader note |
-| `[ICO registration number]` | Footer and privacy notice | Your ICO registration number |
-| `[Legal name of the controller]` | Privacy notice | The limited company name, or “Bisola Adeniyi trading as Mango Cyber Solutions” |
 | `[Ask your adviser to confirm this wording if you want a formal privacy notice.]` | Privacy notice | Remove this once an adviser has confirmed the notice, or replace it with their approved text |
 | `[Enquiry retention period]` | Privacy notice | How long you keep enquiries, for example “12 months after the last reply” |
 | `Railway` | Privacy notice | The company that hosts the site |
@@ -75,17 +57,19 @@ Change these if they are not the offer you want to make:
 - `public/.well-known/security.txt` expires on 13 December 2027. Update that date when you review it.
 - The privacy notice is dated 13 December 2026.
 
-Client comments are empty on purpose. Publishing invented testimonials is misleading. The three cards are only a layout, ready for real quotes.
+The client comments section has been removed. Add it back only with real quotes, used with permission.
 
 ## Logo and colours
 
 Brand colours: ripe mango (`#F5B041`), white (`#FFFFFF`), brownish black (`#1C1410`).
 
-- `public/favicon.svg` — browser icon
-- `public/assets/mark.svg` — mango mark for documents, on a light background
+The mark is a ripe mango with a padlock — fruit for the brand name, lock for cyber.
+
+- `public/assets/mark.png` — primary mark used in the header and about section
+- `public/favicon.svg` — simplified SVG favicon (mango + lock)
+- `public/assets/mark.svg` — SVG version for documents
 - `public/assets/logo-lockup.svg` — mark and wordmark
-- `public/assets/logo-mark.jpg` — the same mark as a square image, for social previews
-- The header uses an inline SVG: ripe mango fruit with a white leaf on the dark bar
+- `public/assets/logo-mark.jpg` — square preview image for social cards
 
 Fonts are Newsreader and Source Sans 3, self-hosted under the SIL Open Font License. See `public/fonts/NOTICE`.
 

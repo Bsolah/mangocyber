@@ -267,7 +267,7 @@ a {
   font-size: 1rem;
 }
 
-#site-nav a:hover {
+#site-nav a:not(.nav-cta):hover {
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
@@ -637,6 +637,10 @@ section {
 .about-mark {
   width: 7.5rem;
   height: 7.5rem;
+}
+
+img.about-mark {
+  object-fit: contain;
 }
 
 .about-copy p + p {
