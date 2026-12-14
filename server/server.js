@@ -13,7 +13,7 @@ const PORT = Number(process.env.PORT || 4173);
 const TRUST_PROXY = process.env.TRUST_PROXY === "1";
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
 const WEBHOOK_URL = process.env.WEBHOOK_URL || "";
-const ENQUIRY_TO = (process.env.ENQUIRY_TO || "hello@niyis.co.uk").trim();
+const ENQUIRY_TO = (process.env.ENQUIRY_TO || "hello@mangocyber.co.uk").trim();
 const GMAIL_CLIENT_ID = (process.env.GMAIL_CLIENT_ID || "").trim();
 const GMAIL_CLIENT_SECRET = (process.env.GMAIL_CLIENT_SECRET || "").trim();
 const GMAIL_REFRESH_TOKEN = (process.env.GMAIL_REFRESH_TOKEN || "").trim();

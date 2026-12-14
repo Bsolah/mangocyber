@@ -74,7 +74,7 @@ Fonts are Newsreader and Source Sans 3, self-hosted under the SIL Open Font Lice
 curl -s -H "Authorization: Bearer YOUR_TOKEN" http://127.0.0.1:4173/api/enquiries
 ```
 
-- Each valid enquiry is emailed to `ENQUIRY_TO` (default `hello@niyis.co.uk`) via Gmail API (`GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, `GMAIL_SENDER`) or optionally Resend/SMTP. The form still saves to disk if email fails; on Railway it returns an error so the visitor knows to email you directly.
+- Each valid enquiry is emailed to `ENQUIRY_TO` (default `hello@mangocyber.co.uk`) via Gmail API (`GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN`, `GMAIL_SENDER`) or optionally Resend/SMTP. The form still saves to disk if email fails; on Railway it returns an error so the visitor knows to email you directly.
 - Set `WEBHOOK_URL` to an `https://` address you control if you want a copy of each enquiry posted there as JSON. The site still saves the enquiry if that call fails.
 - Set `TRUST_PROXY=1` only behind a proxy that overwrites `X-Forwarded-For`.
 - Put the server behind HTTPS before anyone uses the form in production. Enquiry data is personal data.
@@ -100,7 +100,7 @@ The Node server listens on `PORT` (Railway sets this) and `0.0.0.0` by default. 
 | `CANONICAL_HOST` | `www.mangocyber.co.uk` |
 | `DATA_DIR` | `/data` |
 | `ADMIN_TOKEN` | a long random secret |
-| `ENQUIRY_TO` | `hello@niyis.co.uk` |
+| `ENQUIRY_TO` | `hello@mangocyber.co.uk` |
 | `GMAIL_CLIENT_ID` | Google OAuth client id (same as CRM) |
 | `GMAIL_CLIENT_SECRET` | Google OAuth client secret |
 | `GMAIL_REFRESH_TOKEN` | Gmail refresh token with `gmail.send` |

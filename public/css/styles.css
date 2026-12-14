@@ -796,9 +796,17 @@ section {
 
 .about-lead {
   margin-top: 1.15rem;
-  max-width: 32rem;
+  max-width: 36rem;
   font-size: 1.12rem;
   line-height: 1.55;
+}
+
+.about-body {
+  margin-top: 0.9rem;
+  max-width: 36rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.6;
 }
 
 /* FAQ */
