@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/assets/logo-mark.jpg?v=8">
   <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=13">
+  <link rel="stylesheet" href="/css/styles.css?v=14">
   <noscript><link rel="stylesheet" href="/css/noscript.css"></noscript>
   <!--
     Stripe: https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800
@@ -60,20 +60,20 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
       <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Cyber Essentials readiness</p>
+        <div class="hero-copy">
+          <p class="hero-brand">Mango Cyber</p>
           <h1 id="hero-title">NHS DTAC asks for a Cyber Essentials certificate. Find your gaps first.</h1>
-          <p class="lede">A £199 readiness review for UK organisations of about 10 to 249 staff that supply the NHS or the wider public sector. You get a written report on the five technical controls, and a 45-minute call to decide what to fix first.</p>
+          <p class="lede">A £199 readiness review for UK NHS and public-sector suppliers: written gap report, 45-minute call, clear order of what to fix.</p>
           <div class="hero-actions">
             <a class="button" href="https://calendly.com/bisola-mangocyber/30min" target="_blank" rel="noopener noreferrer">Book a free 15-minute call<span class="sr-only"> (opens in a new tab)</span></a>
             <a class="button button-ghost" href="https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800" target="_blank" rel="noopener noreferrer">Pay £199<span class="sr-only"> (opens in a new tab)</span></a>
           </div>
           <ul class="trust-row" aria-label="Trust signals">
-            <li><strong>UK limited company</strong> · <a href="https://find-and-update.company-information.service.gov.uk/company/16597065" target="_blank" rel="noopener noreferrer">16597065<span class="sr-only"> (Companies House, opens in a new tab)</span></a></li>
-            <li><strong>Named reviewer</strong> · Bisola Adeniyi</li>
-            <li><strong>£199</strong> fixed one-off</li>
-            <li><strong>Direct contact</strong> · no ticket queue</li>
+            <li><strong>UK company</strong> <a href="https://find-and-update.company-information.service.gov.uk/company/16597065" target="_blank" rel="noopener noreferrer">16597065<span class="sr-only"> (Companies House, opens in a new tab)</span></a></li>
+            <li><strong>Bisola Adeniyi</strong> reviews each one</li>
+            <li><strong>£199</strong> fixed</li>
           </ul>
         </div>
         <aside class="sample-report" aria-label="Sample page from a £199 gap report. Illustrative data only.">
@@ -139,26 +139,49 @@
       </div>
     </section>
 
-    <section id="review" aria-labelledby="review-title">
-      <div class="wrap">
-        <p class="kicker" aria-hidden="true">01</p>
-        <h2 id="review-title">The £199 review</h2>
-        <p class="section-intro">For UK organisations of about 10 to 249 staff that supply the NHS or another public-sector buyer — especially digital health teams preparing for DTAC. Someone who knows your devices and accounts needs to take part.</p>
-        <article class="included">
-          <h3>What you get</h3>
-          <ul class="plain-list">
-            <li>A written gap report against the five Cyber Essentials controls, with a sensible order to fix them.</li>
-            <li>The questions an assessor is likely to ask about each gap.</li>
-            <li>A readiness review call of up to 45 minutes.</li>
-            <li>One follow-up email if something in the report is unclear.</li>
-          </ul>
-          <p class="hint">Need help fixing the gaps afterwards? Ask about hands-on remediation and ongoing support.</p>
-        </article>
+    <section id="review" class="section-wash" aria-labelledby="review-title">
+      <div class="wrap review-layout">
+        <div class="section-lead">
+          <p class="kicker" aria-hidden="true">01</p>
+          <h2 id="review-title">The £199 review</h2>
+          <p class="section-intro">For UK organisations of about 10 to 249 staff that supply the NHS or another public-sector buyer — especially digital health teams preparing for DTAC.</p>
+        </div>
+        <ol class="deliverables">
+          <li>
+            <span class="deliverable-no" aria-hidden="true">01</span>
+            <div>
+              <h3>Written gap report</h3>
+              <p>The five Cyber Essentials controls, what is in place, what is missing, and a sensible order to fix them.</p>
+            </div>
+          </li>
+          <li>
+            <span class="deliverable-no" aria-hidden="true">02</span>
+            <div>
+              <h3>Assessor-style questions</h3>
+              <p>What an assessor is likely to ask about each gap, so you are not surprised later.</p>
+            </div>
+          </li>
+          <li>
+            <span class="deliverable-no" aria-hidden="true">03</span>
+            <div>
+              <h3>45-minute review call</h3>
+              <p>Walk through the findings with the person who knows your devices and accounts.</p>
+            </div>
+          </li>
+          <li>
+            <span class="deliverable-no" aria-hidden="true">04</span>
+            <div>
+              <h3>One follow-up email</h3>
+              <p>If something in the report is unclear after the call.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="section-aside">Need help fixing the gaps afterwards? Ask about hands-on remediation and ongoing support.</p>
       </div>
     </section>
 
     <section id="dtac" aria-labelledby="dtac-title">
-      <div class="wrap">
+      <div class="wrap narrow-block">
         <p class="kicker" aria-hidden="true">02</p>
         <h2 id="dtac-title">Why NHS buyers ask for this</h2>
         <p class="section-intro">On DTAC form version 2.0, question C3.1 asks for a valid Cyber Essentials certificate. This review finds the gaps before you book that assessment. It does not complete the rest of DTAC.</p>
@@ -166,26 +189,28 @@
       </div>
     </section>
 
-    <section id="process" aria-labelledby="process-title">
+    <section id="process" class="section-ink" aria-labelledby="process-title">
       <div class="wrap">
-        <p class="kicker" aria-hidden="true">03</p>
-        <h2 id="process-title">How it works</h2>
-        <p class="section-intro">Four steps. Do not send passwords, patient information, or other sensitive records.</p>
+        <div class="section-lead on-ink">
+          <p class="kicker" aria-hidden="true">03</p>
+          <h2 id="process-title">How it works</h2>
+          <p class="section-intro">Four steps. Do not send passwords, patient information, or other sensitive records.</p>
+        </div>
         <ol class="steps">
           <li>
-            <h3><span class="step-no">Step 1</span>Pay or ask</h3>
+            <h3><span class="step-no">01</span>Pay or ask</h3>
             <p>Book a free call or pay to start — details are in the booking section below. After payment, Bisola arranges the 45-minute review call.</p>
           </li>
           <li>
-            <h3><span class="step-no">Step 2</span>Describe the IT in scope</h3>
+            <h3><span class="step-no">02</span>Describe the IT in scope</h3>
             <p>A short questionnaire by email covers devices, accounts, firewalls, updates, and cloud services.</p>
           </li>
           <li>
-            <h3><span class="step-no">Step 3</span>Review and call</h3>
+            <h3><span class="step-no">03</span>Review and call</h3>
             <p>Bisola reads your answers against the current requirements, then walks them through with you.</p>
           </li>
           <li>
-            <h3><span class="step-no">Step 4</span>Written report</h3>
+            <h3><span class="step-no">04</span>Written report</h3>
             <p>Within five working days of the call: gaps, order to fix them, and likely assessor questions. One email follow-up included.</p>
           </li>
         </ol>
@@ -193,16 +218,14 @@
     </section>
 
     <section id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <p class="kicker" aria-hidden="true">04</p>
-        <h2 id="about-title">Who does the work</h2>
-        <div class="about-grid">
-          <img class="about-photo" src="/assets/bisola.jpg" width="480" height="480" alt="Portrait of Bisola Adeniyi">
-          <div class="about-copy">
-            <p class="person">Bisola Adeniyi</p>
-            <p class="role">Software engineer, 15 years’ experience · Director, Mango Digital Solutions Ltd</p>
-            <p>Bisola carries out each readiness review himself. You deal with him, not a ticket queue.</p>
-          </div>
+      <div class="wrap about-grid">
+        <img class="about-photo" src="/assets/bisola.jpg" width="480" height="480" alt="Portrait of Bisola Adeniyi">
+        <div class="about-copy">
+          <p class="kicker" aria-hidden="true">04</p>
+          <h2 id="about-title">Who does the work</h2>
+          <p class="person">Bisola Adeniyi</p>
+          <p class="role">Software engineer, 15 years’ experience · Director, Mango Digital Solutions Ltd</p>
+          <p class="about-lead">Bisola carries out each readiness review himself. You deal with him, not a ticket queue.</p>
         </div>
       </div>
     </section>
@@ -248,13 +271,15 @@
       </div>
     </section>
 
-    <section id="book" aria-labelledby="book-title">
+    <section id="book" class="section-wash" aria-labelledby="book-title">
       <div class="wrap">
-        <p class="kicker" aria-hidden="true">06</p>
-        <h2 id="book-title">Book the review</h2>
-        <p class="section-intro">£199, one organisation, one scope. Prefer to ask first? Use the form — no passwords or patient information.</p>
+        <div class="section-lead">
+          <p class="kicker" aria-hidden="true">06</p>
+          <h2 id="book-title">Book the review</h2>
+          <p class="section-intro">£199, one organisation, one scope. Prefer to ask first? Use the form — no passwords or patient information.</p>
+        </div>
         <div class="book-grid">
-          <div class="book-card">
+          <div class="book-panel">
             <h3>Payment and booking</h3>
             <p>Pay £199 for the readiness review, which includes a 45-minute call to walk through your report. Or book a free 15-minute call first if you want to ask something before paying.</p>
             <div class="book-actions">
@@ -263,7 +288,7 @@
             </div>
             <p class="hint">After payment, Bisola will arrange the 45-minute readiness review call with you. Or email <a href="mailto:hello@mangocyber.co.uk">hello@mangocyber.co.uk</a>.</p>
           </div>
-          <div class="form-card">
+          <div class="form-panel">
             <h3 id="form-title">Ask a question</h3>
             <form id="enquiry-form" action="/api/enquiry" method="post" aria-labelledby="form-title">
               <div class="fields">
