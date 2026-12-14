@@ -63,10 +63,10 @@ The client comments section has been removed. Add it back only with real quotes,
 
 Brand colours: ripe mango (`#F5B041`), white (`#FFFFFF`), brownish black (`#1C1410`).
 
-The mark is a ripe mango with a padlock — fruit for the brand name, lock for cyber.
+The mark is a ripe mango with stem and leaf.
 
 - `public/assets/mark.png` — primary mark used in the header and about section
-- `public/favicon.svg` — simplified SVG favicon (mango + lock)
+- `public/favicon.svg` — simplified SVG favicon (mango mark)
 - `public/assets/mark.svg` — SVG version for documents
 - `public/assets/logo-lockup.svg` — mark and wordmark
 - `public/assets/logo-mark.jpg` — square apple-touch / summary thumbnail
