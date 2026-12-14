@@ -652,6 +652,50 @@ img.about-mark {
   object-fit: contain;
 }
 
+.about-photo {
+  width: 8.5rem;
+  height: 8.5rem;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid var(--line);
+  background: var(--cream-2);
+}
+
+.trust-row {
+  list-style: none;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.15rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.trust-row strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.trust-row a {
+  color: var(--mango);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.trust-row a:hover {
+  color: #ffe0a3;
+}
+
+.legal-entity {
+  margin: 0.35rem 0 0.85rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 28rem;
+}
+
 .about-copy p + p {
   margin-top: 0.9rem;
 }
