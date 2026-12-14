@@ -197,9 +197,13 @@ a {
 }
 
 .brand-mark {
-  width: 2.45rem;
-  height: 2.45rem;
+  width: 2.75rem;
+  height: 2.75rem;
   flex: none;
+}
+
+img.brand-mark {
+  object-fit: contain;
 }
 
 .brand-name {
