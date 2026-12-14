@@ -73,7 +73,6 @@ body {
   font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.6;
-  border-left: 4px solid var(--mango);
 }
 
 body.nav-open {
