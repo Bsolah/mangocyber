@@ -14,13 +14,19 @@ const TRUST_PROXY = process.env.TRUST_PROXY === "1";
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
 const WEBHOOK_URL = process.env.WEBHOOK_URL || "";
 const ENQUIRY_TO = (process.env.ENQUIRY_TO || "hello@niyis.co.uk").trim();
+const GMAIL_CLIENT_ID = (process.env.GMAIL_CLIENT_ID || "").trim();
+const GMAIL_CLIENT_SECRET = (process.env.GMAIL_CLIENT_SECRET || "").trim();
+const GMAIL_REFRESH_TOKEN = (process.env.GMAIL_REFRESH_TOKEN || "").trim();
+const GMAIL_SENDER = (process.env.GMAIL_SENDER || process.env.GMAIL_FROM || "admin@niyis.co.uk").trim();
+const RESEND_API_KEY = (process.env.RESEND_API_KEY || "").trim();
+const SMTP_HOST = (process.env.SMTP_HOST || "").trim();
 const EMAIL_FROM = (
   process.env.EMAIL_FROM ||
   process.env.MAIL_FROM ||
-  "Mango Cyber Solutions <onboarding@resend.dev>"
+  (RESEND_API_KEY
+    ? "Mango Cyber Solutions <onboarding@resend.dev>"
+    : `Mango Cyber Solutions <${GMAIL_SENDER}>`)
 ).trim();
-const RESEND_API_KEY = (process.env.RESEND_API_KEY || "").trim();
-const SMTP_HOST = (process.env.SMTP_HOST || "").trim();
 const CANONICAL_HOST = (process.env.CANONICAL_HOST || "www.mangocyber.co.uk")
   .replace(/^https?:\/\//, "")
   .replace(/\/$/, "")
@@ -36,6 +42,7 @@ const MAIL_REQUIRED =
   process.env.MAIL_REQUIRED === "1" ||
   process.env.MAIL_REQUIRED === "true" ||
   Boolean(process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_PROJECT_ID);
+const gmailConfigured = Boolean(GMAIL_CLIENT_ID && GMAIL_CLIENT_SECRET && GMAIL_REFRESH_TOKEN);
 
 const routes = {
   "/": "/index.html",
@@ -69,14 +76,14 @@ if (WEBHOOK_URL && !WEBHOOK_URL.startsWith("https://")) {
 
 if (RESEND_API_KEY) {
   console.log(`Enquiry emails via Resend to ${ENQUIRY_TO}`);
+} else if (gmailConfigured) {
+  console.log(`Enquiry emails via Gmail to ${ENQUIRY_TO} (from ${GMAIL_SENDER})`);
 } else if (SMTP_HOST) {
   console.log(`Enquiry emails via SMTP to ${ENQUIRY_TO}`);
-} else if (ENQUIRY_TO) {
-  console.log(
-    `Enquiry emails via FormSubmit to ${ENQUIRY_TO} (set RESEND_API_KEY for production delivery)`,
-  );
 } else {
-  console.warn("ENQUIRY_TO is empty; enquiry emails will not be sent.");
+  console.warn(
+    "Enquiry email is not configured. Set GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, and GMAIL_REFRESH_TOKEN (or RESEND_API_KEY).",
+  );
 }
 
 fs.mkdirSync(dataDir, { recursive: true });
@@ -271,8 +278,7 @@ function forward(record) {
 }
 
 function isMailConfigured() {
-  // Resend or SMTP preferred. Without those, FormSubmit delivers to ENQUIRY_TO (activation email on first use).
-  return Boolean(RESEND_API_KEY || SMTP_HOST || ENQUIRY_TO);
+  return Boolean(RESEND_API_KEY || gmailConfigured || SMTP_HOST);
 }
 
 function enquiryEmailContent(record) {
@@ -320,7 +326,8 @@ async function sendEnquiryEmail(record) {
     if (MAIL_REQUIRED) {
       return {
         ok: false,
-        error: "Email is not configured. Set RESEND_API_KEY or SMTP_HOST on the server.",
+        error:
+          "Email is not configured. Set GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, and GMAIL_REFRESH_TOKEN (or RESEND_API_KEY) on the server.",
       };
     }
     console.info("[mail:dev]", {
@@ -334,8 +341,9 @@ async function sendEnquiryEmail(record) {
   const content = enquiryEmailContent(record);
   try {
     if (RESEND_API_KEY) return await sendViaResend(record, content);
+    if (gmailConfigured) return await sendViaGmail(record, content);
     if (SMTP_HOST) return await sendViaSmtp(record, content);
-    return await sendViaFormSubmit(record, content);
+    return { ok: false, error: "No email provider configured." };
   } catch (error) {
     return {
       ok: false,
@@ -344,56 +352,88 @@ async function sendEnquiryEmail(record) {
   }
 }
 
-async function sendViaFormSubmit(record, content) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12000);
-  try {
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ENQUIRY_TO)}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        name: record.name,
-        email: record.email,
-        organisation: record.organisation,
-        staff: record.staff,
-        supplies: record.supplies,
-        message: record.message,
-        enquiry_id: record.id,
-        received_at: record.createdAt,
-        _subject: content.subject,
-        _template: "table",
-        _captcha: "false",
-        _replyto: record.email,
-      }),
-      signal: controller.signal,
-    });
-    const body = await res.text().catch(() => "");
-    let parsed = null;
-    try {
-      parsed = body ? JSON.parse(body) : null;
-    } catch {
-      parsed = null;
-    }
-    if (!res.ok) {
-      return {
-        ok: false,
-        error: `FormSubmit error ${res.status}${body ? `: ${body.slice(0, 300)}` : ""}`,
-      };
-    }
-    // First-time destination addresses need a one-click activation email from FormSubmit.
-    if (parsed && parsed.success === "false") {
-      return {
-        ok: false,
-        error: parsed.message || "FormSubmit rejected the message.",
-      };
-    }
-    return { ok: true, provider: "formsubmit" };
-  } finally {
-    clearTimeout(timer);
+async function sendViaGmail(record, content) {
+  const accessToken = await gmailAccessToken();
+  const fromEmail = mailboxAddress(EMAIL_FROM) || GMAIL_SENDER;
+  const fromHeader = formatMailbox("Mango Cyber Solutions", fromEmail);
+  const replyTo = formatMailbox(record.name, record.email);
+  const raw = [
+    `From: ${fromHeader}`,
+    `To: ${ENQUIRY_TO}`,
+    `Reply-To: ${replyTo}`,
+    `Subject: ${encodeMailSubject(content.subject)}`,
+    "MIME-Version: 1.0",
+    'Content-Type: text/plain; charset="UTF-8"',
+    "Content-Transfer-Encoding: 8bit",
+    "",
+    content.text,
+  ].join("\r\n");
+
+  const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ raw: Buffer.from(raw).toString("base64url") }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const payload = await response.json().catch(() => null);
+  if (!response.ok || !payload || typeof payload.id !== "string") {
+    const detail =
+      payload && payload.error && typeof payload.error.message === "string"
+        ? payload.error.message
+        : `HTTP ${response.status}`;
+    return { ok: false, error: `Gmail error: ${detail}` };
   }
+  return { ok: true, provider: "gmail", id: payload.id };
+}
+
+async function gmailAccessToken() {
+  const body = new URLSearchParams({
+    client_id: GMAIL_CLIENT_ID,
+    client_secret: GMAIL_CLIENT_SECRET,
+    refresh_token: GMAIL_REFRESH_TOKEN,
+    grant_type: "refresh_token",
+  });
+  const response = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body,
+    signal: AbortSignal.timeout(10000),
+  });
+  const payload = await response.json().catch(() => null);
+  if (!response.ok || !payload || typeof payload.access_token !== "string") {
+    const code = payload && typeof payload.error === "string" ? payload.error : "";
+    const detail =
+      payload && typeof payload.error_description === "string" ? payload.error_description : "";
+    throw new Error(
+      code || detail
+        ? `Gmail token refresh failed (${[code, detail].filter(Boolean).join(": ")})`
+        : "Gmail token refresh failed",
+    );
+  }
+  return payload.access_token;
+}
+
+function mailboxAddress(value) {
+  const match = String(value || "").match(/<([^>]+)>/);
+  if (match) return match[1].trim();
+  const trimmed = String(value || "").trim();
+  return trimmed.includes("@") ? trimmed : "";
+}
+
+function formatMailbox(name, email) {
+  const cleanName = String(name || "")
+    .replace(/[\r\n"]/g, "")
+    .trim();
+  if (!cleanName) return email;
+  return `"${cleanName}" <${email}>`;
+}
+
+function encodeMailSubject(value) {
+  if (/^[\x20-\x7E]*$/.test(value)) return value;
+  return `=?UTF-8?B?${Buffer.from(value).toString("base64")}?=`;
 }
 
 async function sendViaResend(record, content) {
