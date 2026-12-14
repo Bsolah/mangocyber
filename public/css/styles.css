@@ -806,8 +806,15 @@ section {
   align-items: center;
 }
 
-.about-photo {
+.about-media {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
   width: min(100%, 18rem);
+}
+
+.about-photo {
+  width: 100%;
   aspect-ratio: 1;
   height: auto;
   border-radius: 0.25rem;
@@ -815,6 +822,20 @@ section {
   object-position: center top;
   background: var(--paper-2);
   box-shadow: 0 18px 40px rgba(28, 20, 16, 0.12);
+}
+
+.about-linkedin {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--mango);
+  padding-bottom: 0.1rem;
+}
+
+.about-linkedin:hover {
+  color: var(--mango-deep);
+  border-bottom-color: var(--mango-deep);
 }
 
 .person {
