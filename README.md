@@ -25,7 +25,10 @@ Copy `.env.example` to `.env` if you want a different port, a token for reading 
 
 Search the project for `[` to find every placeholder. Highlighted text on the page is a slot that still needs a real value. Do not put the site live with those slots still showing, and do not invent client comments.
 
-The Book buttons open the free-call Calendly page: https://calendly.com/bisola-mangocyber/30min. The Pay button still scrolls to the booking section until the Stripe link is connected (`href: [Stripe payment link]`).
+Payment and booking links are live:
+
+- Pay £199: https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800
+- Free call / booking: https://calendly.com/bisola-mangocyber/30min
 
 A UK company website should show the registered name, company number, and registered office. If you are a sole trader, replace `[Company number]` with a short note that you are a sole trader, and use your own name as the legal controller in the privacy notice.
 
@@ -34,7 +37,6 @@ A UK company website should show the registered name, company number, and regist
 | Token | Where | Replace with |
 | --- | --- | --- |
 | `[VAT confirmation]` | Price, home page | “including VAT”, “plus VAT”, or “VAT is not charged” if you are not VAT registered |
-| `[Stripe payment link]` | Home page, and button comments | The live Stripe payment link, then set the Pay button `href` |
 | `[Questionnaire delivery]` | How it works | How you ask the questions, for example a short email |
 | `[Turnaround time]` | How it works | The time you will actually promise, for example five working days |
 | `[Biography note]` | About | A sentence or two of relevant experience you want clients to know |
@@ -55,7 +57,6 @@ A UK company website should show the registered name, company number, and regist
 | `[ICO registration number]` | Footer and privacy notice | Your ICO registration number |
 | `[Legal name of the controller]` | Privacy notice | The limited company name, or “Bisola Adeniyi trading as Mango Cyber Solutions” |
 | `[Ask your adviser to confirm this wording if you want a formal privacy notice.]` | Privacy notice | Remove this once an adviser has confirmed the notice, or replace it with their approved text |
-| `[Stripe privacy link]` | Privacy notice | Stripe’s privacy notice URL |
 | `[Enquiry retention period]` | Privacy notice | How long you keep enquiries, for example “12 months after the last reply” |
 | `Railway` | Privacy notice | The company that hosts the site |
 | `[Say which country the enquiry records are stored in.]` | Privacy notice | The country where those records are kept |
