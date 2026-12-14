@@ -26,7 +26,8 @@ Copy `.env.example` to `.env` if you want a different port, a token for reading 
 Payment and booking links:
 
 - Pay £199: https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800
-- Free call / booking: https://calendly.com/bisola-mangocyber/30min
+- Free 15-minute intro call: https://calendly.com/bisola-mangocyber/30min
+- Paid readiness review call: 45 minutes (arranged after Stripe payment)
 
 Legal entity on the site: Mango Digital Solutions Ltd, trading as Mango Cyber Solutions, company number 16597065, registered office Unit 6, Anglo Industrial Estate, Wokingham, RG41 2AN, UK.
 
@@ -37,7 +38,7 @@ Written into the pages:
 - Enquiry retention: 12 months after the last reply
 - Hosting: Railway, enquiry records in the United States (US West)
 - Accessibility: none known at last internal check (14 December 2026)
-- Call lasts up to 45 minutes; one email follow-up included
+- Free intro call: 15 minutes; paid review call: 45 minutes; one email follow-up included
 - No analytics cookies
 - DTAC notes refer to form version 2.0 (February 2026), question C3.1
 - `public/.well-known/security.txt` expires on 13 December 2027
