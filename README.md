@@ -148,4 +148,4 @@ Local CLI: `~/.local/node_modules/.bin/railway`
 
 ## GitHub
 
-Remote intended: `https://github.com/Bsolah/mangocyber` (create and push once GitHub CLI is authorised).
+Remote: https://github.com/Bsolah/mangocyber
