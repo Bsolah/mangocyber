@@ -69,7 +69,8 @@ The mark is a ripe mango with a padlock — fruit for the brand name, lock for c
 - `public/favicon.svg` — simplified SVG favicon (mango + lock)
 - `public/assets/mark.svg` — SVG version for documents
 - `public/assets/logo-lockup.svg` — mark and wordmark
-- `public/assets/logo-mark.jpg` — square preview image for social cards
+- `public/assets/logo-mark.jpg` — square apple-touch / summary thumbnail
+- `public/assets/og-card.jpg` — 1200×630 Open Graph / Twitter card
 
 Fonts are Newsreader and Source Sans 3, self-hosted under the SIL Open Font License. See `public/fonts/NOTICE`.
 
