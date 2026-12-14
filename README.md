@@ -74,6 +74,7 @@ Fonts are Newsreader and Source Sans 3, self-hosted under the SIL Open Font Lice
 curl -s -H "Authorization: Bearer YOUR_TOKEN" http://127.0.0.1:4173/api/enquiries
 ```
 
+- Each valid enquiry is emailed to `ENQUIRY_TO` (default `hello@niyis.co.uk`). Prefer `RESEND_API_KEY` + `EMAIL_FROM`. Without Resend or SMTP, the server uses FormSubmit (first message to a new inbox needs their activation email). The form still saves to disk if email fails; on Railway it returns an error so the visitor knows to email you directly.
 - Set `WEBHOOK_URL` to an `https://` address you control if you want a copy of each enquiry posted there as JSON. The site still saves the enquiry if that call fails.
 - Set `TRUST_PROXY=1` only behind a proxy that overwrites `X-Forwarded-For`.
 - Put the server behind HTTPS before anyone uses the form in production. Enquiry data is personal data.
@@ -99,6 +100,9 @@ The Node server listens on `PORT` (Railway sets this) and `0.0.0.0` by default. 
 | `CANONICAL_HOST` | `www.mangocyber.co.uk` |
 | `DATA_DIR` | `/data` |
 | `ADMIN_TOKEN` | a long random secret |
+| `ENQUIRY_TO` | `hello@niyis.co.uk` |
+| `RESEND_API_KEY` | Resend API key (preferred for reliable delivery) |
+| `EMAIL_FROM` | verified Resend from address, e.g. `Mango Cyber <hello@mangocyber.co.uk>` |
 | `WEBHOOK_URL` | optional HTTPS webhook for enquiries |
 
 Mount a Railway volume at `/data` so enquiry JSONL survives redeploys.

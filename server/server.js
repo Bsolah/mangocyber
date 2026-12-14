@@ -13,6 +13,14 @@ const PORT = Number(process.env.PORT || 4173);
 const TRUST_PROXY = process.env.TRUST_PROXY === "1";
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "";
 const WEBHOOK_URL = process.env.WEBHOOK_URL || "";
+const ENQUIRY_TO = (process.env.ENQUIRY_TO || "hello@niyis.co.uk").trim();
+const EMAIL_FROM = (
+  process.env.EMAIL_FROM ||
+  process.env.MAIL_FROM ||
+  "Mango Cyber Solutions <onboarding@resend.dev>"
+).trim();
+const RESEND_API_KEY = (process.env.RESEND_API_KEY || "").trim();
+const SMTP_HOST = (process.env.SMTP_HOST || "").trim();
 const CANONICAL_HOST = (process.env.CANONICAL_HOST || "www.mangocyber.co.uk")
   .replace(/^https?:\/\//, "")
   .replace(/\/$/, "")
@@ -24,6 +32,10 @@ const enquiryFile = path.join(dataDir, "enquiries.jsonl");
 const BODY_LIMIT = 16 * 1024;
 const WINDOW_MS = 15 * 60 * 1000;
 const MAX_POSTS = 5;
+const MAIL_REQUIRED =
+  process.env.MAIL_REQUIRED === "1" ||
+  process.env.MAIL_REQUIRED === "true" ||
+  Boolean(process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_PROJECT_ID);
 
 const routes = {
   "/": "/index.html",
@@ -53,6 +65,18 @@ const hits = new Map();
 
 if (WEBHOOK_URL && !WEBHOOK_URL.startsWith("https://")) {
   console.warn("WEBHOOK_URL ignored: it must start with https://");
+}
+
+if (RESEND_API_KEY) {
+  console.log(`Enquiry emails via Resend to ${ENQUIRY_TO}`);
+} else if (SMTP_HOST) {
+  console.log(`Enquiry emails via SMTP to ${ENQUIRY_TO}`);
+} else if (ENQUIRY_TO) {
+  console.log(
+    `Enquiry emails via FormSubmit to ${ENQUIRY_TO} (set RESEND_API_KEY for production delivery)`,
+  );
+} else {
+  console.warn("ENQUIRY_TO is empty; enquiry emails will not be sent.");
 }
 
 fs.mkdirSync(dataDir, { recursive: true });
@@ -180,6 +204,21 @@ async function receiveEnquiry(req, res) {
 
   await fs.promises.appendFile(enquiryFile, JSON.stringify(record) + "\n", { encoding: "utf8", mode: 0o600 });
   forward(record);
+
+  const mail = await sendEnquiryEmail(record);
+  if (!mail.ok) {
+    console.error("enquiry email failed:", mail.error);
+    if (MAIL_REQUIRED || isMailConfigured()) {
+      sendResult(
+        req,
+        res,
+        502,
+        "We saved your message but could not email the team. Please write to hello@mangocyber.co.uk.",
+      );
+      return;
+    }
+  }
+
   sendResult(req, res, 200, "Thank you. We have your message and will reply by email.", true);
 }
 
@@ -229,6 +268,202 @@ function forward(record) {
       console.error("webhook failed");
     })
     .finally(() => clearTimeout(timer));
+}
+
+function isMailConfigured() {
+  // Resend or SMTP preferred. Without those, FormSubmit delivers to ENQUIRY_TO (activation email on first use).
+  return Boolean(RESEND_API_KEY || SMTP_HOST || ENQUIRY_TO);
+}
+
+function enquiryEmailContent(record) {
+  const subject = `Mango Cyber enquiry from ${record.organisation}`;
+  const lines = [
+    "New enquiry from mangocyber.co.uk",
+    "",
+    `Name: ${record.name}`,
+    `Email: ${record.email}`,
+    `Organisation: ${record.organisation}`,
+    `Staff band: ${record.staff}`,
+    `NHS / public sector: ${record.supplies}`,
+    `Received: ${record.createdAt}`,
+    `Enquiry id: ${record.id}`,
+    "",
+    "Message:",
+    record.message,
+    "",
+    "Reply directly to the sender’s email address above.",
+  ];
+  const text = lines.join("\n");
+  const html = `<!DOCTYPE html>
+<html>
+<body style="font-family: system-ui, sans-serif; line-height: 1.5; color: #1c1410;">
+  <p>New enquiry from <strong>mangocyber.co.uk</strong></p>
+  <p>
+    <strong>Name:</strong> ${escapeHtml(record.name)}<br>
+    <strong>Email:</strong> <a href="mailto:${escapeHtml(record.email)}">${escapeHtml(record.email)}</a><br>
+    <strong>Organisation:</strong> ${escapeHtml(record.organisation)}<br>
+    <strong>Staff band:</strong> ${escapeHtml(record.staff)}<br>
+    <strong>NHS / public sector:</strong> ${escapeHtml(record.supplies)}<br>
+    <strong>Received:</strong> ${escapeHtml(record.createdAt)}<br>
+    <strong>Enquiry id:</strong> ${escapeHtml(record.id)}
+  </p>
+  <p><strong>Message</strong></p>
+  <p style="white-space: pre-wrap;">${escapeHtml(record.message)}</p>
+  <p style="font-size: 13px; color: #555;">Reply directly to the sender’s email address.</p>
+</body>
+</html>`;
+  return { subject, text, html };
+}
+
+async function sendEnquiryEmail(record) {
+  if (!isMailConfigured()) {
+    if (MAIL_REQUIRED) {
+      return {
+        ok: false,
+        error: "Email is not configured. Set RESEND_API_KEY or SMTP_HOST on the server.",
+      };
+    }
+    console.info("[mail:dev]", {
+      to: ENQUIRY_TO,
+      subject: enquiryEmailContent(record).subject,
+      email: record.email,
+    });
+    return { ok: true, provider: "console" };
+  }
+
+  const content = enquiryEmailContent(record);
+  try {
+    if (RESEND_API_KEY) return await sendViaResend(record, content);
+    if (SMTP_HOST) return await sendViaSmtp(record, content);
+    return await sendViaFormSubmit(record, content);
+  } catch (error) {
+    return {
+      ok: false,
+      error: error instanceof Error ? error.message : "Failed to send email",
+    };
+  }
+}
+
+async function sendViaFormSubmit(record, content) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(ENQUIRY_TO)}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: record.name,
+        email: record.email,
+        organisation: record.organisation,
+        staff: record.staff,
+        supplies: record.supplies,
+        message: record.message,
+        enquiry_id: record.id,
+        received_at: record.createdAt,
+        _subject: content.subject,
+        _template: "table",
+        _captcha: "false",
+        _replyto: record.email,
+      }),
+      signal: controller.signal,
+    });
+    const body = await res.text().catch(() => "");
+    let parsed = null;
+    try {
+      parsed = body ? JSON.parse(body) : null;
+    } catch {
+      parsed = null;
+    }
+    if (!res.ok) {
+      return {
+        ok: false,
+        error: `FormSubmit error ${res.status}${body ? `: ${body.slice(0, 300)}` : ""}`,
+      };
+    }
+    // First-time destination addresses need a one-click activation email from FormSubmit.
+    if (parsed && parsed.success === "false") {
+      return {
+        ok: false,
+        error: parsed.message || "FormSubmit rejected the message.",
+      };
+    }
+    return { ok: true, provider: "formsubmit" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function sendViaResend(record, content) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: EMAIL_FROM,
+        to: [ENQUIRY_TO],
+        reply_to: record.email,
+        subject: content.subject,
+        text: content.text,
+        html: content.html,
+      }),
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      return {
+        ok: false,
+        error: `Resend error ${res.status}${body ? `: ${body.slice(0, 300)}` : ""}`,
+      };
+    }
+    return { ok: true, provider: "resend" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function sendViaSmtp(record, content) {
+  let nodemailer;
+  try {
+    nodemailer = require("nodemailer");
+  } catch {
+    return {
+      ok: false,
+      error: "SMTP_HOST is set but nodemailer is not installed. Use RESEND_API_KEY, or npm install nodemailer.",
+    };
+  }
+
+  const port = Number(process.env.SMTP_PORT || 587);
+  const secure =
+    process.env.SMTP_SECURE === "1" ||
+    process.env.SMTP_SECURE === "true" ||
+    port === 465;
+  const user = (process.env.SMTP_USER || "").trim();
+  const pass = (process.env.SMTP_PASS || "").trim();
+
+  const transporter = nodemailer.createTransport({
+    host: SMTP_HOST,
+    port,
+    secure,
+    auth: user && pass ? { user, pass } : undefined,
+  });
+
+  await transporter.sendMail({
+    from: EMAIL_FROM,
+    to: ENQUIRY_TO,
+    replyTo: record.email,
+    subject: content.subject,
+    text: content.text,
+    html: content.html,
+  });
+  return { ok: true, provider: "smtp" };
 }
 
 function sendResult(req, res, status, message, ok) {
