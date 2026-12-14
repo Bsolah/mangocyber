@@ -1179,6 +1179,16 @@ main a:not(.button):not(.nav-cta):not(.mobile-cta-button) {
     background: rgba(16, 12, 9, 0.96);
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(10px);
+    transform: translateY(calc(100% + 1px));
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.28s var(--ease), visibility 0.28s;
+  }
+
+  .mobile-cta.is-visible {
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .mobile-cta-note {
@@ -1212,7 +1222,7 @@ main a:not(.button):not(.nav-cta):not(.mobile-cta-button) {
     outline-offset: 2px;
   }
 
-  body {
+  body.has-mobile-cta-pad {
     padding-bottom: calc(var(--mobile-cta) + env(safe-area-inset-bottom, 0px));
   }
 }
@@ -1271,7 +1281,8 @@ main a:not(.button):not(.nav-cta):not(.mobile-cta-button) {
 
 @media (prefers-reduced-motion: reduce) {
   .button,
-  .sample-report-page {
+  .sample-report-page,
+  .mobile-cta {
     transition: none;
   }
 }
@@ -1291,6 +1302,10 @@ main a:not(.button):not(.nav-cta):not(.mobile-cta-button) {
   .skip,
   .hero-atmosphere {
     display: none !important;
+  }
+
+  body.has-mobile-cta-pad {
+    padding-bottom: 0 !important;
   }
 
   .hero {

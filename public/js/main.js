@@ -39,6 +39,30 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  var mobileCta = document.querySelector(".mobile-cta");
+  var heroBook = document.querySelector("[data-hero-book]");
+
+  function setMobileCtaVisible(visible) {
+    if (!mobileCta) return;
+    mobileCta.classList.toggle("is-visible", visible);
+    document.body.classList.toggle("has-mobile-cta-pad", visible);
+  }
+
+  if (mobileCta) {
+    if (heroBook && "IntersectionObserver" in window) {
+      var ctaObserver = new IntersectionObserver(
+        function (entries) {
+          var entry = entries[0];
+          setMobileCtaVisible(!(entry && entry.isIntersecting));
+        },
+        { threshold: 0, rootMargin: "0px" }
+      );
+      ctaObserver.observe(heroBook);
+    } else if (!heroBook) {
+      setMobileCtaVisible(true);
+    }
+  }
+
   var form = document.querySelector("#enquiry-form");
   if (!form) return;
 
