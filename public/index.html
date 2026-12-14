@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/assets/logo-mark.jpg?v=8">
   <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=12">
+  <link rel="stylesheet" href="/css/styles.css?v=13">
   <noscript><link rel="stylesheet" href="/css/noscript.css"></noscript>
   <!--
     Stripe: https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800
@@ -76,16 +76,66 @@
             <li><strong>Direct contact</strong> · no ticket queue</li>
           </ul>
         </div>
-        <article class="offer" aria-label="The review at a glance">
-          <p class="offer-kicker">One-off readiness review</p>
-          <p class="price">£199</p>
-          <ul>
-            <li>Written gap report across the five controls</li>
-            <li>A readiness review call of up to 45 minutes</li>
-            <li>One follow-up by email</li>
-          </ul>
-          <p class="fine">Based on what you describe — a readiness review, not a technical test.</p>
-        </article>
+        <aside class="sample-report" aria-label="Sample page from a £199 gap report. Illustrative data only.">
+          <p class="sample-report-label">Sample page · what £199 buys</p>
+          <div class="sample-report-page">
+            <header class="sample-report-head">
+              <p class="sample-report-product">Cyber Essentials readiness</p>
+              <h2 class="sample-report-title">Gap report</h2>
+              <dl class="sample-report-meta">
+                <div><dt>Organisation</dt><dd>Northfield Health Apps Ltd</dd></div>
+                <div><dt>Scope</dt><dd>Staff laptops, Microsoft 365, AWS account hosting the patient portal</dd></div>
+                <div><dt>Prepared by</dt><dd>Bisola Adeniyi · 3 March 2026</dd></div>
+              </dl>
+            </header>
+            <table class="sample-report-table">
+              <caption class="sr-only">Sample findings against the five Cyber Essentials controls</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Control</th>
+                  <th scope="col">Finding</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Firewalls</th>
+                  <td>Border rules documented; no change log for the last 90 days.</td>
+                  <td><span class="sample-status is-partial">Partial</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Secure configuration</th>
+                  <td>Default local admin still enabled on 6 Windows laptops.</td>
+                  <td><span class="sample-status is-gap">Gap</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Security update management</th>
+                  <td>Intune rings in place; one unsupported line-of-business app in scope.</td>
+                  <td><span class="sample-status is-gap">Gap</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">User access control</th>
+                  <td>Leavers process removes M365; AWS IAM users not reviewed quarterly.</td>
+                  <td><span class="sample-status is-partial">Partial</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Malware protection</th>
+                  <td>Defender for Endpoint on staff devices; coverage confirmed.</td>
+                  <td><span class="sample-status is-met">Met</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="sample-report-order">
+              <h3>Suggested order</h3>
+              <ol>
+                <li>Remove local admin and enforce Intune baselines.</li>
+                <li>Replace or isolate the unsupported app before assessment.</li>
+                <li>Add firewall change logging and an AWS access review.</li>
+              </ol>
+            </div>
+            <p class="sample-report-foot">Illustrative only · fictional organisation · not a real client report</p>
+          </div>
+        </aside>
       </div>
     </section>
 

@@ -325,61 +325,174 @@ img.brand-mark {
   margin-top: 1.75rem;
 }
 
-.offer {
-  background: var(--paper);
+.sample-report {
   color: var(--ink);
-  border-radius: 0.9rem;
-  padding: 1.4rem 1.4rem 1.25rem;
-  box-shadow: 0 24px 50px rgba(28, 20, 16, 0.2);
-  border-top: 4px solid var(--mango);
+  max-width: 28rem;
+  margin-inline: auto;
 }
 
-.offer-kicker {
+.sample-report-label {
+  margin: 0 0 0.65rem;
+  color: var(--mango);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sample-report-page {
+  background: var(--paper);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0.35rem;
+  padding: 1.15rem 1.15rem 1rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 22px 48px rgba(28, 20, 16, 0.28);
+}
+
+.sample-report-product {
+  margin: 0;
+  color: var(--mango-deep);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sample-report-title {
+  margin: 0.2rem 0 0.85rem;
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  font-weight: 520;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  max-width: none;
+}
+
+.sample-report-meta {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.85rem 0 0.95rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.sample-report-meta div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.sample-report-meta dt {
   font-size: var(--text-sm);
   color: var(--muted);
 }
 
-.price {
-  margin-top: 0.35rem;
-  font-family: var(--serif);
-  font-size: clamp(3.4rem, 7vw, 4.6rem);
-  font-weight: 520;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+.sample-report-meta dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.35;
 }
 
-.price-note {
-  margin-top: 0.45rem;
+.sample-report-table {
+  width: 100%;
+  margin-top: 0.9rem;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.sample-report-table th,
+.sample-report-table td {
+  padding: 0.45rem 0.35rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sample-report-table thead th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.sample-report-table tbody th {
+  font-weight: 600;
+  width: 28%;
+  padding-right: 0.5rem;
+}
+
+  .sample-status {
+  display: inline-block;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sample-status.is-gap {
+  background: #f6e4e0;
+  color: var(--danger);
+}
+
+.sample-status.is-partial {
+  background: #fff1d6;
+  color: var(--mango-deep);
+}
+
+.sample-status.is-met {
+  background: #e4f0e8;
+  color: var(--ok);
+}
+
+.sample-report-order {
+  margin-top: 0.95rem;
+}
+
+.sample-report-order h3 {
+  margin: 0 0 0.4rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
-.offer ul {
-  list-style: none;
-  padding: 1rem 0 0;
-  margin-top: 1rem;
+.sample-report-order ol {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.sample-report-order li + li {
+  margin-top: 0.25rem;
+}
+
+.sample-report-foot {
+  margin: 0.9rem 0 0;
+  padding-top: 0.7rem;
   border-top: 1px solid var(--line);
-}
-
-.offer li {
-  position: relative;
-  padding: 0.38rem 0 0.38rem 1.15rem;
-}
-
-.offer li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.85rem;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--mango);
-}
-
-.offer .fine {
-  margin-top: 1rem;
   color: var(--muted);
-  font-size: max(14px, 0.98rem);
+  font-size: var(--text-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sample-report-page {
+    animation: sample-report-in 0.7s ease both;
+  }
+}
+
+@keyframes sample-report-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .button {
@@ -1126,8 +1239,14 @@ main a:not(.button),
 
 @media (min-width: 64rem) {
   .hero-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.8fr);
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, 1.05fr) minmax(22rem, 0.95fr);
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .sample-report {
+    max-width: none;
+    margin-inline: 0;
   }
 
   .split,
