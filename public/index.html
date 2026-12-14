@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="/assets/logo-mark.jpg?v=8">
   <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=7">
+  <link rel="stylesheet" href="/css/styles.css?v=8">
   <noscript><link rel="stylesheet" href="/css/noscript.css"></noscript>
   <!--
     Stripe: https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800
@@ -94,34 +94,18 @@
         <p class="kicker" aria-hidden="true">01</p>
         <h2 id="review-title">The £199 review</h2>
         <p class="section-intro">For UK organisations of about 10 to 249 staff that supply the NHS or another public-sector buyer — especially digital health teams preparing for DTAC. Someone who knows your devices and accounts needs to take part.</p>
-        <div class="panel">
-          <article class="included">
-            <h3>What you get</h3>
-            <ul class="plain-list">
-              <li>A written gap report against the five Cyber Essentials controls, with a sensible order to fix them.</li>
-              <li>The questions an assessor is likely to ask about each gap.</li>
-              <li>A readiness review call of up to 45 minutes.</li>
-              <li>One follow-up email if something in the report is unclear.</li>
-            </ul>
-          </article>
-          <article class="excluded">
-            <h3>Available separately</h3>
-            <ul class="plain-list">
-              <li>Hands-on remediation, policy writing, and ongoing support.</li>
-              <li>DTAC, DSPT, and related documentation help.</li>
-              <li>Cyber Essentials Plus preparation and penetration testing.</li>
-            </ul>
-            <p class="hint">Need help fixing the gaps? Ask about hands-on remediation and ongoing support.</p>
-          </article>
-        </div>
+        <article class="included">
+          <h3>What you get</h3>
+          <ul class="plain-list">
+            <li>A written gap report against the five Cyber Essentials controls, with a sensible order to fix them.</li>
+            <li>The questions an assessor is likely to ask about each gap.</li>
+            <li>A readiness review call of up to 45 minutes.</li>
+            <li>One follow-up email if something in the report is unclear.</li>
+          </ul>
+          <p class="hint">Need help fixing the gaps afterwards? Ask about hands-on remediation and ongoing support.</p>
+        </article>
       </div>
     </section>
-
-    <aside class="band">
-      <div class="wrap">
-        <p>See the gaps before you book the official Cyber Essentials assessment.</p>
-      </div>
-    </aside>
 
     <section id="dtac" aria-labelledby="dtac-title">
       <div class="wrap">
@@ -140,7 +124,7 @@
         <ol class="steps">
           <li>
             <h3><span class="step-no">Step 1</span>Pay or ask</h3>
-            <p><a href="https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800" target="_blank" rel="noopener noreferrer">Pay £199<span class="sr-only"> (opens in a new tab)</span></a>, or <a href="https://calendly.com/bisola-mangocyber/30min" target="_blank" rel="noopener noreferrer">book a free 15-minute call<span class="sr-only"> (opens in a new tab)</span></a> first. After payment, Bisola arranges the 45-minute review call.</p>
+            <p>Book a free call or pay to start — details are in the booking section below. After payment, Bisola arranges the 45-minute review call.</p>
           </li>
           <li>
             <h3><span class="step-no">Step 2</span>Describe the IT in scope</h3>
@@ -208,7 +192,7 @@
           </details>
           <details>
             <summary>How do we pay and book?</summary>
-            <p><a href="https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800" target="_blank" rel="noopener noreferrer">Pay £199 on Stripe<span class="sr-only"> (opens in a new tab)</span></a> to start the readiness review (includes the 45-minute call). If you have a question first, send the form or <a href="https://calendly.com/bisola-mangocyber/30min" target="_blank" rel="noopener noreferrer">book a free 15-minute call<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+            <p>See the booking section below for Stripe payment and the free Calendly call.</p>
           </details>
         </div>
       </div>
@@ -235,7 +219,6 @@
           </div>
           <div class="form-card">
             <h3 id="form-title">Ask a question</h3>
-            <p class="hint">All fields are required.</p>
             <form id="enquiry-form" action="/api/enquiry" method="post" aria-labelledby="form-title">
               <div class="fields">
                 <label for="name">Your name
@@ -244,37 +227,11 @@
                 <label for="email">Work email
                   <input id="email" name="email" type="email" required maxlength="200" autocomplete="email">
                 </label>
-                <label class="wide" for="organisation">Organisation
-                  <input id="organisation" name="organisation" type="text" required maxlength="160" autocomplete="organization">
-                </label>
-                <label for="staff">Roughly how many staff?
-                  <select id="staff" name="staff" required>
-                    <option value="" disabled selected>Choose one</option>
-                    <option value="under-10">Fewer than 10</option>
-                    <option value="10-49">10 to 49</option>
-                    <option value="50-249">50 to 249</option>
-                    <option value="250-plus">250 or more</option>
-                  </select>
-                </label>
-                <label for="supplies">Do you supply the NHS or the public sector?
-                  <select id="supplies" name="supplies" required>
-                    <option value="" disabled selected>Choose one</option>
-                    <option value="nhs">Yes, the NHS</option>
-                    <option value="public">Yes, another public-sector organisation</option>
-                    <option value="preparing">Not yet, but we are preparing to</option>
-                    <option value="no">No</option>
-                  </select>
-                </label>
-                <label class="wide" for="message">What do you need?
+                <label class="wide" for="message">Message
                   <textarea id="message" name="message" required minlength="10" maxlength="2000" aria-describedby="message-hint"></textarea>
                 </label>
               </div>
-              <p class="hint" id="message-hint">Do not include passwords, patient information, or other sensitive data.</p>
-              <div class="check">
-                <input id="consent" type="checkbox" name="consent" value="yes" required>
-                <label for="consent">I agree to Mango Digital Solutions Ltd (trading as Mango Cyber Solutions) using these details to reply to me.</label>
-              </div>
-              <p class="hint">Read the <a href="/privacy">privacy notice</a>.</p>
+              <p class="hint" id="message-hint">Do not include passwords, patient information, or other sensitive data. <a href="/privacy">Privacy notice</a>.</p>
               <div hidden>
                 <label for="company-website">Leave this empty</label>
                 <input id="company-website" name="company_website" type="text" tabindex="-1" autocomplete="off">

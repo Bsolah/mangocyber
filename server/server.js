@@ -66,8 +66,6 @@ const types = {
   ".json": "application/json; charset=utf-8",
 };
 
-const staffBands = new Set(["under-10", "10-49", "50-249", "250-plus"]);
-const supplyAnswers = new Set(["nhs", "public", "preparing", "no"]);
 const hits = new Map();
 
 if (WEBHOOK_URL && !WEBHOOK_URL.startsWith("https://")) {
@@ -177,20 +175,12 @@ async function receiveEnquiry(req, res) {
 
   const name = clean(fields.name, 100);
   const email = clean(fields.email, 200);
-  const organisation = clean(fields.organisation, 160);
-  const staff = clean(fields.staff, 20);
-  const supplies = clean(fields.supplies, 20);
   const message = clean(fields.message, 2000);
-  const consent = clean(fields.consent, 10);
   const problems = [];
 
   if (name.length < 2) problems.push("Add your name.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push("Add a valid email address.");
-  if (organisation.length < 2) problems.push("Add your organisation’s name.");
-  if (!staffBands.has(staff)) problems.push("Choose a staff band.");
-  if (!supplyAnswers.has(supplies)) problems.push("Tell us whether you supply the NHS or the public sector.");
   if (message.length < 10) problems.push("Add a few words so we know what you need.");
-  if (consent !== "yes") problems.push("Confirm we can use these details to reply.");
 
   if (problems.length) {
     sendResult(req, res, 400, problems.join(" "));
@@ -202,9 +192,6 @@ async function receiveEnquiry(req, res) {
     createdAt: new Date().toISOString(),
     name,
     email,
-    organisation,
-    staff,
-    supplies,
     message,
     ip,
   };
@@ -282,15 +269,12 @@ function isMailConfigured() {
 }
 
 function enquiryEmailContent(record) {
-  const subject = `Mango Cyber enquiry from ${record.organisation}`;
+  const subject = `Mango Cyber enquiry from ${record.name}`;
   const lines = [
     "New enquiry from mangocyber.co.uk",
     "",
     `Name: ${record.name}`,
     `Email: ${record.email}`,
-    `Organisation: ${record.organisation}`,
-    `Staff band: ${record.staff}`,
-    `NHS / public sector: ${record.supplies}`,
     `Received: ${record.createdAt}`,
     `Enquiry id: ${record.id}`,
     "",
@@ -307,9 +291,6 @@ function enquiryEmailContent(record) {
   <p>
     <strong>Name:</strong> ${escapeHtml(record.name)}<br>
     <strong>Email:</strong> <a href="mailto:${escapeHtml(record.email)}">${escapeHtml(record.email)}</a><br>
-    <strong>Organisation:</strong> ${escapeHtml(record.organisation)}<br>
-    <strong>Staff band:</strong> ${escapeHtml(record.staff)}<br>
-    <strong>NHS / public sector:</strong> ${escapeHtml(record.supplies)}<br>
     <strong>Received:</strong> ${escapeHtml(record.createdAt)}<br>
     <strong>Enquiry id:</strong> ${escapeHtml(record.id)}
   </p>
