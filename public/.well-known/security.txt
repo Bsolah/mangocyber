@@ -1,0 +1,4 @@
+Contact: mailto:hello@mangocyber.co.uk
+Expires: 2027-12-13T23:00:00.000Z
+Preferred-Languages: en
+Canonical: https://mangocyber.co.uk/.well-known/security.txt
