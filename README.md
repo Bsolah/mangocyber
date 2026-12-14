@@ -21,43 +21,29 @@ Open http://127.0.0.1:4173
 
 Copy `.env.example` to `.env` if you want a different port, a token for reading enquiries, or a webhook. Do not commit `.env`.
 
-## Before you publish
+## Live offer details
 
-Search the project for `[` to find every placeholder. Highlighted text on the page is a slot that still needs a real value. Do not put the site live with those slots still showing, and do not invent client comments.
-
-Payment and booking links are live:
+Payment and booking links:
 
 - Pay £199: https://buy.stripe.com/7sYcN43I7b7E2Q91IWcs800
 - Free call / booking: https://calendly.com/bisola-mangocyber/30min
 
-The footer and privacy notice name Mango Digital Solutions Ltd, company number 16597065, registered office Unit 6, Anglo Industrial Estate, Wokingham, RG41 2AN, UK.
+Legal entity on the site: Mango Digital Solutions Ltd, trading as Mango Cyber Solutions, company number 16597065, registered office Unit 6, Anglo Industrial Estate, Wokingham, RG41 2AN, UK.
 
-### Placeholders
+Written into the pages:
 
-| Token | Where | Replace with |
-| --- | --- | --- |
-| `[Questionnaire delivery]` | How it works | How you ask the questions, for example a short email |
-| `[Turnaround time]` | How it works | The time you will actually promise, for example five working days |
-| `[Ask your adviser to confirm this wording if you want a formal privacy notice.]` | Privacy notice | Remove this once an adviser has confirmed the notice, or replace it with their approved text |
-| `[Enquiry retention period]` | Privacy notice | How long you keep enquiries, for example “12 months after the last reply” |
-| `Railway` | Privacy notice | The company that hosts the site |
-| `[Say which country the enquiry records are stored in.]` | Privacy notice | The country where those records are kept |
-| `[Known accessibility issues]` | Accessibility page | Any barrier you know about, or “None known” after a check |
+- Questionnaire: short questionnaire by email after booking
+- Report turnaround: within five working days of the call
+- Enquiry retention: 12 months after the last reply
+- Hosting: Railway, enquiry records in the United States (US West)
+- Accessibility: none known at last internal check (14 December 2026)
+- Call lasts up to 45 minutes; one email follow-up included
+- No analytics cookies
+- DTAC notes refer to form version 2.0 (February 2026), question C3.1
+- `public/.well-known/security.txt` expires on 13 December 2027
+- Privacy notice dated 13 December 2026
 
-### Decisions already written into the page
-
-Change these if they are not the offer you want to make:
-
-- The call lasts up to 45 minutes.
-- One email follow-up is included.
-- The review is based on what the client describes. It is not a technical test.
-- The company name is styled as Mango Cyber Solutions.
-- There are no analytics cookies. If you add any, update the privacy notice first, and add a cookie notice if the cookies are not essential.
-- DTAC notes refer to form version 2.0 (February 2026), including question C3.1. Check [the current NHS England form](https://digital.nhs.uk/services/digital-technology-assessment-criteria-dtac) before you rely on a question number.
-- `public/.well-known/security.txt` expires on 13 December 2027. Update that date when you review it.
-- The privacy notice is dated 13 December 2026.
-
-The client comments section has been removed. Add it back only with real quotes, used with permission.
+Do not invent client testimonials. Add quotes only with permission.
 
 ## Logo and colours
 
