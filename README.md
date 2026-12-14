@@ -133,17 +133,35 @@ The Node server listens on `PORT` (Railway sets this) and `0.0.0.0` by default. 
 
 Mount a Railway volume at `/data` so enquiry JSONL survives redeploys.
 
-Custom domain: add `www.mangocyber.co.uk` (and preferably the apex `mangocyber.co.uk`) in Railway Networking, then create the CNAME and TXT records Railway shows at your DNS host. The server redirects non-www hosts to `https://www.mangocyber.co.uk` once DNS points here.
+Live Railway project: [mangocyber](https://railway.com/project/2c11105a-3046-418a-bf03-2eed47075ba8)  
+Temporary Railway URL: [https://mangocyber-production.up.railway.app](https://mangocyber-production.up.railway.app)
+
+Domains are already attached in Railway. At Namecheap (Advanced DNS), replace the parking page with:
+
+### `www.mangocyber.co.uk` (primary)
+
+| Type | Host | Value |
+| --- | --- | --- |
+| CNAME | `www` | `lefsmltc.up.railway.app` |
+| TXT | `_railway-verify.www` | `railway-verify=90e47f9313a57cfc97bb15d52971fe16160cb7adde3de276ee19f0628c97f668` |
+
+### Apex `mangocyber.co.uk` (redirects to www once live)
+
+| Type | Host | Value |
+| --- | --- | --- |
+| CNAME / ALIAS | `@` | `fwdq47x2.up.railway.app` |
+| TXT | `_railway-verify` | `railway-verify=ff607cc955ac1c057c538fadd962f0184b79ffd20cc6c93c2b25c7d9a82eca8f` |
+
+If Namecheap will not CNAME the apex, use their ALIAS record, or a URL redirect from `mangocyber.co.uk` → `https://www.mangocyber.co.uk`. Remove any old `www` CNAME pointing at `parkingpage.namecheap.com`.
+
+After DNS updates, check:
 
 ```bash
-railway up -y --detach
-railway domain www.mangocyber.co.uk --json
-railway domain mangocyber.co.uk --json
 railway domain status www.mangocyber.co.uk --json
 ```
 
-Local CLI (already used for this account): `~/.local/node_modules/.bin/railway`
+Local CLI: `~/.local/node_modules/.bin/railway`
 
 ## GitHub
 
-Remote: `https://github.com/Bsolah/mangocyber` (create and push once GitHub CLI is authorised).
+Remote intended: `https://github.com/Bsolah/mangocyber` (create and push once GitHub CLI is authorised).
