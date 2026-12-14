@@ -345,8 +345,15 @@
       align-items: center;
       margin-top: 2rem;
     }
-    .about img {
-      width: 7rem; height: 7rem; object-fit: contain;
+    .about img,
+    .about-photo {
+      width: 7.5rem;
+      height: 7.5rem;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 0.75rem;
+      border: 1px solid var(--line);
+      background: #fff;
     }
     .about .name {
       margin: 0;
